@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala EVIDE - Valoración Integral del Desarrollo Estudiantil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Calibri', Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            line-height: 1.6;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        
+        .header-logo {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .header-logo h1 {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-logo .subtitle {
+            color: #7f8c8d;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            font-size: 13px;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            background-color: #ecf0f1;
+            padding: 8px 12px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .campo {
+            margin-bottom: 12px;
+        }
+        
+        .campo label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #2c3e50;
+            font-size: 12px;
+        }
+        
+        .campo input[type="text"],
+        .campo input[type="date"],
+        .campo input[type="number"],
+        .campo textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: 'Calibri', Arial;
+            transition: all 0.3s ease;
+        }
+        
+        .campo textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .campo input:focus,
+        .campo textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .datos-generales {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .escala-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 11px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .escala-tabla th,
+        .escala-tabla td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .escala-tabla th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .escala-tabla tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .escala-tabla tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.2s ease;
+        }
+        
+        .escala-tabla td:first-child {
+            width: 50%;
+            font-weight: 500;
+        }
+        
+        .escala-tabla td.center {
+            text-align: center;
+            width: 8%;
+        }
+        
+        .escala-tabla input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #3498db;
+        }
+        
+        .instrucciones {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 15px 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 12px;
+            border-left: 5px solid #f39c12;
+            box-shadow: 0 2px 8px rgba(243, 156, 18, 0.2);
+        }
+        
+        .instrucciones strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 13px;
+        }
+        
+        .titulo-fondamento {
+            font-size: 12px;
+            color: #555;
+            margin: 20px 0;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2196f3;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.15);
+        }
+        
+        .titulo-fondamento strong {
+            color: #1976d2;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 15px 8px 10px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .interpretacion {
+            background-color: #f0f4f8;
+            padding: 18px;
+            border-left: 5px solid #3498db;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+        }
+        
+        .interpretacion strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .firma-section {
+            margin-top: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .firma-line {
+            border-bottom: 2px solid #2c3e50;
+            width: 280px;
+            display: inline-block;
+            margin: 25px 0 10px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+            }
+            
+            button {
+                display: none;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        #reporteSection {
+            display: none;
+        }
+        
+        .resultado-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .resultado-tabla th,
+        .resultado-tabla td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .resultado-tabla th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        
+        .nivel-fortaleza {
+            background-color: #d4edda !important;
+            border-left: 4px solid #28a745;
+        }
+        
+        .nivel-tipico {
+            background-color: #d1ecf1 !important;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .nivel-apoyo {
+            background-color: #fff3cd !important;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .nivel-significativo {
+            background-color: #f8d7da !important;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .progress-indicator {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 8px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 30px auto;
+            padding: 15px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .datos-generales {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-logo">
+            <h1>Escala EVIDE</h1>
+            <div class="subtitle">Escala de Valoración Integral del Desarrollo Estudiantil</div>
+        </div>
+        
+        <div class="titulo-fondamento">
+            <strong>Instrumento basado en:</strong> SEARS (Social Emotional Assets and Resilience Scales), DESSA (Devereux Student Strengths Assessment), SDQ (Strengths and Difficulties Questionnaire) y BASC-3 (Behavior Assessment System for Children).
+            <br><strong>Edad de aplicación:</strong> 5 a 18 años | <strong>Tiempo estimado:</strong> 15-20 minutos
+        </div>
+
+        <div class="instrucciones">
+            <strong>📋 Instrucciones de Aplicación</strong>
+            Complete los datos del estudiante y evalúe cada indicador según la frecuencia observada durante las últimas 4-6 semanas. Marque la opción que mejor describe el comportamiento del estudiante: <strong>0=Nunca</strong>, <strong>1=A veces/Rara vez</strong>, <strong>2=Frecuentemente/A menudo</strong>, <strong>3=Siempre/Muy frecuentemente</strong>. Sea objetivo y base sus observaciones en hechos concretos.
+        </div>
+
+        <form id="evideForm">
+            <h2>I. Datos del Estudiante</h2>
+            <div class="datos-generales">
+                <div class="campo">
+                    <label>Nombre completo del estudiante</label>
+                    <input type="text" name="nombreEstudiante" required>
+                </div>
+                <div class="campo">
+                    <label>Fecha de nacimiento</label>
+                    <input type="date" name="fechaNacimiento" required>
+                </div>
+                <div class="campo">
+                    <label>Edad (años y meses)</label>
+                    <input type="text" name="edad" placeholder="Ej: 9 años 7 meses" required>
+                </div>
+                <div class="campo">
+                    <label>Establecimiento educacional</label>
+                    <input type="text" name="establecimiento" required>
+                </div>
+                <div class="campo">
+                    <label>Curso</label>
+                    <input type="text" name="curso" required>
+                </div>
+                <div class="campo">
+                    <label>Evaluador (nombre y cargo)</label>
+                    <input type="text" name="evaluador" required>
+                </div>
+            </div>
+
+            <h2>II. Dimensión Cognitiva</h2>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Evalúa procesos de aprendizaje, comprensión, atención, memoria y habilidades académicas.</p>
+
+            <h3>1. Atención y Concentración</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. Mantiene la atención durante las actividades académicas</td>
+                        <td class="center"><input type="radio" name="i1" value="0" required></td>
+                        <td class="center"><input type="radio" name="i1" value="1"></td>
+                        <td class="center"><input type="radio" name="i1" value="2"></td>
+                        <td class="center"><input type="radio" name="i1" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>2. Completa las tareas sin distraerse</td>
+                        <td class="center"><input type="radio" name="i2" value="0" required></td>
+                        <td class="center"><input type="radio" name="i2" value="1"></td>
+                        <td class="center"><input type="radio" name="i2" value="2"></td>
+                        <td class="center"><input type="radio" name="i2" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>3. Escucha y sigue instrucciones con claridad</td>
+                        <td class="center"><input type="radio" name="i3" value="0" required></td>
+                        <td class="center"><input type="radio" name="i3" value="1"></td>
+                        <td class="center"><input type="radio" name="i3" value="2"></td>
+                        <td class="center"><input type="radio" name="i3" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>4. Se concentra en actividades que requieren esfuerzo mental</td>
+                        <td class="center"><input type="radio" name="i4" value="0" required></td>
+                        <td class="center"><input type="radio" name="i4" value="1"></td>
+                        <td class="center"><input type="radio" name="i4" value="2"></td>
+                        <td class="center"><input type="radio" name="i4" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2. Comprensión y Aprendizaje</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>5. Comprende los contenidos presentados en clase</td>
+                        <td class="center"><input type="radio" name="i5" value="0" required></td>
+                        <td class="center"><input type="radio" name="i5" value="1"></td>
+                        <td class="center"><input type="radio" name="i5" value="2"></td>
+                        <td class="center"><input type="radio" name="i5" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>6. Relaciona nuevos aprendizajes con conocimientos previos</td>
+                        <td class="center"><input type="radio" name="i6" value="0" required></td>
+                        <td class="center"><input type="radio" name="i6" value="1"></td>
+                        <td class="center"><input type="radio" name="i6" value="2"></td>
+                        <td class="center"><input type="radio" name="i6" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>7. Expresa confusión cuando no entiende algo</td>
+                        <td class="center"><input type="radio" name="i7" value="0" required></td>
+                        <td class="center"><input type="radio" name="i7" value="1"></td>
+                        <td class="center"><input type="radio" name="i7" value="2"></td>
+                        <td class="center"><input type="radio" name="i7" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>8. Aplica lo aprendido en diferentes contextos</td>
+                        <td class="center"><input type="radio" name="i8" value="0" required></td>
+                        <td class="center"><input type="radio" name="i8" value="1"></td>
+                        <td class="center"><input type="radio" name="i8" value="2"></td>
+                        <td class="center"><input type="radio" name="i8" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>3. Resolución de Problemas</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>9. Enfrenta desafíos académicos con perseverancia</td>
+                        <td class="center"><input type="radio" name="i9" value="0" required></td>
+                        <td class="center"><input type="radio" name="i9" value="1"></td>
+                        <td class="center"><input type="radio" name="i9" value="2"></td>
+                        <td class="center"><input type="radio" name="i9" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>10. Utiliza estrategias para resolver problemas</td>
+                        <td class="center"><input type="radio" name="i10" value="0" required></td>
+                        <td class="center"><input type="radio" name="i10" value="1"></td>
+                        <td class="center"><input type="radio" name="i10" value="2"></td>
+                        <td class="center"><input type="radio" name="i10" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>11. Busca ayuda cuando tiene dificultades</td>
+                        <td class="center"><input type="radio" name="i11" value="0" required></td>
+                        <td class="center"><input type="radio" name="i11" value="1"></td>
+                        <td class="center"><input type="radio" name="i11" value="2"></td>
+                        <td class="center"><input type="radio" name="i11" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>12. Encuentra soluciones creativas ante obstáculos</td>
+                        <td class="center"><input type="radio" name="i12" value="0" required></td>
+                        <td class="center"><input type="radio" name="i12" value="1"></td>
+                        <td class="center"><input type="radio" name="i12" value="2"></td>
+                        <td class="center"><input type="radio" name="i12" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>4. Metacognición y Autorregulación del Aprendizaje</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>13. Reconoce sus fortalezas y áreas de mejora académica</td>
+                        <td class="center"><input type="radio" name="i13" value="0" required></td>
+                        <td class="center"><input type="radio" name="i13" value="1"></td>
+                        <td class="center"><input type="radio" name="i13" value="2"></td>
+                        <td class="center"><input type="radio" name="i13" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>14. Planifica cómo abordar las tareas</td>
+                        <td class="center"><input type="radio" name="i14" value="0" required></td>
+                        <td class="center"><input type="radio" name="i14" value="1"></td>
+                        <td class="center"><input type="radio" name="i14" value="2"></td>
+                        <td class="center"><input type="radio" name="i14" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>15. Monitorea su propio progreso en el aprendizaje</td>
+                        <td class="center"><input type="radio" name="i15" value="0" required></td>
+                        <td class="center"><input type="radio" name="i15" value="1"></td>
+                        <td class="center"><input type="radio" name="i15" value="2"></td>
+                        <td class="center"><input type="radio" name="i15" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>16. Ajusta sus estrategias de estudio según necesidad</td>
+                        <td class="center"><input type="radio" name="i16" value="0" required></td>
+                        <td class="center"><input type="radio" name="i16" value="1"></td>
+                        <td class="center"><input type="radio" name="i16" value="2"></td>
+                        <td class="center"><input type="radio" name="i16" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <h2>III. Dimensión Comportamental/Conductual</h2>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Evalúa el comportamiento, regulación emocional, cumplimiento de normas y conducta en diferentes contextos.</p>
+
+            <h3>5. Autorregulación Emocional y Conductual</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>17. Maneja la frustración de manera apropiada</td>
+                        <td class="center"><input type="radio" name="i17" value="0" required></td>
+                        <td class="center"><input type="radio" name="i17" value="1"></td>
+                        <td class="center"><input type="radio" name="i17" value="2"></td>
+                        <td class="center"><input type="radio" name="i17" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>18. Permanece calmado/a ante situaciones desafiantes</td>
+                        <td class="center"><input type="radio" name="i18" value="0" required></td>
+                        <td class="center"><input type="radio" name="i18" value="1"></td>
+                        <td class="center"><input type="radio" name="i18" value="2"></td>
+                        <td class="center"><input type="radio" name="i18" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>19. Controla sus impulsos durante las actividades</td>
+                        <td class="center"><input type="radio" name="i19" value="0" required></td>
+                        <td class="center"><input type="radio" name="i19" value="1"></td>
+                        <td class="center"><input type="radio" name="i19" value="2"></td>
+                        <td class="center"><input type="radio" name="i19" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>20. Se adapta bien a los cambios en la rutina o planes</td>
+                        <td class="center"><input type="radio" name="i20" value="0" required></td>
+                        <td class="center"><input type="radio" name="i20" value="1"></td>
+                        <td class="center"><input type="radio" name="i20" value="2"></td>
+                        <td class="center"><input type="radio" name="i20" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>6. Cumplimiento de Normas y Responsabilidad</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>21. Sigue las reglas del aula y del colegio</td>
+                        <td class="center"><input type="radio" name="i21" value="0" required></td>
+                        <td class="center"><input type="radio" name="i21" value="1"></td>
+                        <td class="center"><input type="radio" name="i21" value="2"></td>
+                        <td class="center"><input type="radio" name="i21" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>22. Respeta los turnos y los espacios de otros</td>
+                        <td class="center"><input type="radio" name="i22" value="0" required></td>
+                        <td class="center"><input type="radio" name="i22" value="1"></td>
+                        <td class="center"><input type="radio" name="i22" value="2"></td>
+                        <td class="center"><input type="radio" name="i22" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>23. Asume la responsabilidad de sus acciones</td>
+                        <td class="center"><input type="radio" name="i23" value="0" required></td>
+                        <td class="center"><input type="radio" name="i23" value="1"></td>
+                        <td class="center"><input type="radio" name="i23" value="2"></td>
+                        <td class="center"><input type="radio" name="i23" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>24. Cumple con las tareas y compromisos asignados</td>
+                        <td class="center"><input type="radio" name="i24" value="0" required></td>
+                        <td class="center"><input type="radio" name="i24" value="1"></td>
+                        <td class="center"><input type="radio" name="i24" value="2"></td>
+                        <td class="center"><input type="radio" name="i24" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>7. Comportamiento en Contextos Sociales</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>25. Participa apropiadamente en actividades grupales</td>
+                        <td class="center"><input type="radio" name="i25" value="0" required></td>
+                        <td class="center"><input type="radio" name="i25" value="1"></td>
+                        <td class="center"><input type="radio" name="i25" value="2"></td>
+                        <td class="center"><input type="radio" name="i25" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>26. Respeta el espacio personal de compañeros/as</td>
+                        <td class="center"><input type="radio" name="i26" value="0" required></td>
+                        <td class="center"><input type="radio" name="i26" value="1"></td>
+                        <td class="center"><input type="radio" name="i26" value="2"></td>
+                        <td class="center"><input type="radio" name="i26" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>27. Controla conductas disruptivas en el aula</td>
+                        <td class="center"><input type="radio" name="i27" value="0" required></td>
+                        <td class="center"><input type="radio" name="i27" value="1"></td>
+                        <td class="center"><input type="radio" name="i27" value="2"></td>
+                        <td class="center"><input type="radio" name="i27" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>28. Manifiesta conductas prosociales con regularidad</td>
+                        <td class="center"><input type="radio" name="i28" value="0" required></td>
+                        <td class="center"><input type="radio" name="i28" value="1"></td>
+                        <td class="center"><input type="radio" name="i28" value="2"></td>
+                        <td class="center"><input type="radio" name="i28" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>8. Respuesta ante la Autoridad</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>29. Acepta correcciones del docente de manera constructiva</td>
+                        <td class="center"><input type="radio" name="i29" value="0" required></td>
+                        <td class="center"><input type="radio" name="i29" value="1"></td>
+                        <td class="center"><input type="radio" name="i29" value="2"></td>
+                        <td class="center"><input type="radio" name="i29" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>30. Responde positivamente a las indicaciones</td>
+                        <td class="center"><input type="radio" name="i30" value="0" required></td>
+                        <td class="center"><input type="radio" name="i30" value="1"></td>
+                        <td class="center"><input type="radio" name="i30" value="2"></td>
+                        <td class="center"><input type="radio" name="i30" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>31. Colabora con adultos en situaciones supervisadas</td>
+                        <td class="center"><input type="radio" name="i31" value="0" required></td>
+                        <td class="center"><input type="radio" name="i31" value="1"></td>
+                        <td class="center"><input type="radio" name="i31" value="2"></td>
+                        <td class="center"><input type="radio" name="i31" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>32. Mantiene una actitud respetuosa hacia figuras de autoridad</td>
+                        <td class="center"><input type="radio" name="i32" value="0" required></td>
+                        <td class="center"><input type="radio" name="i32" value="1"></td>
+                        <td class="center"><input type="radio" name="i32" value="2"></td>
+                        <td class="center"><input type="radio" name="i32" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-break"></div>
+
+            <h2>IV. Dimensión Socioafectiva</h2>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Evalúa habilidades sociales, relaciones interpersonales, empatía y competencia emocional.</p>
+
+            <h3>9. Competencia Social e Interacción</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>33. Inicia y mantiene conversaciones con pares</td>
+                        <td class="center"><input type="radio" name="i33" value="0" required></td>
+                        <td class="center"><input type="radio" name="i33" value="1"></td>
+                        <td class="center"><input type="radio" name="i33" value="2"></td>
+                        <td class="center"><input type="radio" name="i33" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>34. Participa en actividades sociales y juegos</td>
+                        <td class="center"><input type="radio" name="i34" value="0" required></td>
+                        <td class="center"><input type="radio" name="i34" value="1"></td>
+                        <td class="center"><input type="radio" name="i34" value="2"></td>
+                        <td class="center"><input type="radio" name="i34" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>35. Se integra fácilmente en grupos de trabajo</td>
+                        <td class="center"><input type="radio" name="i35" value="0" required></td>
+                        <td class="center"><input type="radio" name="i35" value="1"></td>
+                        <td class="center"><input type="radio" name="i35" value="2"></td>
+                        <td class="center"><input type="radio" name="i35" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>36. Contribuye positivamente al trabajo en equipo</td>
+                        <td class="center"><input type="radio" name="i36" value="0" required></td>
+                        <td class="center"><input type="radio" name="i36" value="1"></td>
+                        <td class="center"><input type="radio" name="i36" value="2"></td>
+                        <td class="center"><input type="radio" name="i36" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>10. Empatía y Conciencia Social</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>37. Reconoce y comprende las emociones de los demás</td>
+                        <td class="center"><input type="radio" name="i37" value="0" required></td>
+                        <td class="center"><input type="radio" name="i37" value="1"></td>
+                        <td class="center"><input type="radio" name="i37" value="2"></td>
+                        <td class="center"><input type="radio" name="i37" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>38. Muestra preocupación cuando otros están tristes o heridos</td>
+                        <td class="center"><input type="radio" name="i38" value="0" required></td>
+                        <td class="center"><input type="radio" name="i38" value="1"></td>
+                        <td class="center"><input type="radio" name="i38" value="2"></td>
+                        <td class="center"><input type="radio" name="i38" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>39. Ofrece ayuda a compañeros/as que la necesitan</td>
+                        <td class="center"><input type="radio" name="i39" value="0" required></td>
+                        <td class="center"><input type="radio" name="i39" value="1"></td>
+                        <td class="center"><input type="radio" name="i39" value="2"></td>
+                        <td class="center"><input type="radio" name="i39" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>40. Es sensible a las necesidades de otros</td>
+                        <td class="center"><input type="radio" name="i40" value="0" required></td>
+                        <td class="center"><input type="radio" name="i40" value="1"></td>
+                        <td class="center"><input type="radio" name="i40" value="2"></td>
+                        <td class="center"><input type="radio" name="i40" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>11. Relaciones Interpersonales</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>41. Mantiene amistades positivas con sus pares</td>
+                        <td class="center"><input type="radio" name="i41" value="0" required></td>
+                        <td class="center"><input type="radio" name="i41" value="1"></td>
+                        <td class="center"><input type="radio" name="i41" value="2"></td>
+                        <td class="center"><input type="radio" name="i41" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>42. Resuelve conflictos de manera pacífica</td>
+                        <td class="center"><input type="radio" name="i42" value="0" required></td>
+                        <td class="center"><input type="radio" name="i42" value="1"></td>
+                        <td class="center"><input type="radio" name="i42" value="2"></td>
+                        <td class="center"><input type="radio" name="i42" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>43. Es aceptado/a por sus compañeros/as</td>
+                        <td class="center"><input type="radio" name="i43" value="0" required></td>
+                        <td class="center"><input type="radio" name="i43" value="1"></td>
+                        <td class="center"><input type="radio" name="i43" value="2"></td>
+                        <td class="center"><input type="radio" name="i43" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>44. Demuestra habilidades de comunicación efectiva</td>
+                        <td class="center"><input type="radio" name="i44" value="0" required></td>
+                        <td class="center"><input type="radio" name="i44" value="1"></td>
+                        <td class="center"><input type="radio" name="i44" value="2"></td>
+                        <td class="center"><input type="radio" name="i44" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>12. Autoconcepto y Bienestar Emocional</h3>
+            <table class="escala-tabla">
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th class="center">0</th>
+                        <th class="center">1</th>
+                        <th class="center">2</th>
+                        <th class="center">3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>45. Muestra confianza en sus capacidades</td>
+                        <td class="center"><input type="radio" name="i45" value="0" required></td>
+                        <td class="center"><input type="radio" name="i45" value="1"></td>
+                        <td class="center"><input type="radio" name="i45" value="2"></td>
+                        <td class="center"><input type="radio" name="i45" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>46. Expresa emociones de manera apropiada</td>
+                        <td class="center"><input type="radio" name="i46" value="0" required></td>
+                        <td class="center"><input type="radio" name="i46" value="1"></td>
+                        <td class="center"><input type="radio" name="i46" value="2"></td>
+                        <td class="center"><input type="radio" name="i46" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>47. Mantiene una actitud positiva hacia sí mismo/a</td>
+                        <td class="center"><input type="radio" name="i47" value="0" required></td>
+                        <td class="center"><input type="radio" name="i47" value="1"></td>
+                        <td class="center"><input type="radio" name="i47" value="2"></td>
+                        <td class="center"><input type="radio" name="i47" value="3"></td>
+                    </tr>
+                    <tr>
+                        <td>48. Manifiesta optimismo ante nuevos desafíos</td>
+                        <td class="center"><input type="radio" name="i48" value="0" required></td>
+                        <td class="center"><input type="radio" name="i48" value="1"></td>
+                        <td class="center"><input type="radio" name="i48" value="2"></td>
+                        <td class="center"><input type="radio" name="i48" value="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button type="submit" class="btn-submit">✓ Generar Informe Pedagógico</button>
+        </form>
+
+        <div id="reporteSection">
+            <div class="page-break"></div>
+            
+            <div class="header-logo">
+                <h1>Informe Pedagógico</h1>
+                <div class="subtitle">Basado en Escala EVIDE</div>
+            </div>
+            
+            <h2>I. Identificación del Estudiante</h2>
+            <div class="datos-generales">
+                <div class="campo">
+                    <label>Nombre completo:</label>
+                    <span id="repNombre" style="display:block; padding:8px; background:#f8f9fa; border-radius:4px;"></span>
+                </div>
+                <div class="campo">
+                    <label>Fecha de nacimiento:</label>
+                    <span id="repNacimiento" style="display:block; padding:8px; background:#f8f9fa; border-radius:4px;"></span>
+                </div>
+                <div class="campo">
+                    <label>Edad:</label>
+                    <span id="repEdad" style="display:block; padding:8px; background:#f8f9fa; border-radius:4px;"></span>
+                </div>
+                <div class="campo">
+                    <label>Establecimiento:</label>
+                    <span id="repEstablecimiento" style="display:block; padding:8px; background:#f8f9fa; border-radius:4px;"></span>
+                </div>
+                <div class="campo">
+                    <label>Curso:</label>
+                    <span id="repCurso" style="display:block; padding:8px; background:#f8f9fa; border-radius:4px;"></span>
+                </div>
+                <div class="campo">
+                    <label>Evaluador:</label>
+                    <span id="repEvaluador" style="display:block; padding:8px; background:#f8f9fa; border-radius:4px;"></span>
+                </div>
+            </div>
+
+            <h2>II. Antecedentes Relevantes</h2>
+            <p id="repAntecedentes" style="font-size: 12px; text-align: justify;"></p>
+
+            <h2>III. Resultados de la Evaluación EVIDE</h2>
+            <table class="resultado-tabla">
+                <thead>
+                    <tr>
+                        <th>Dimensión</th>
+                        <th style="text-align:center;">Puntuación</th>
+                        <th style="text-align:center;">Nivel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="rowCognitiva">
+                        <td><strong>Dimensión Cognitiva</strong></td>
+                        <td style="text-align:center;" id="scoreCognitiva"></td>
+                        <td style="text-align:center;" id="nivelCognitiva"></td>
+                    </tr>
+                    <tr id="rowComportamental">
+                        <td><strong>Dimensión Comportamental</strong></td>
+                        <td style="text-align:center;" id="scoreComportamental"></td>
+                        <td style="text-align:center;" id="nivelComportamental"></td>
+                    </tr>
+                    <tr id="rowSocioafectiva">
+                        <td><strong>Dimensión Socioafectiva</strong></td>
+                        <td style="text-align:center;" id="scoreSocioafectiva"></td>
+                        <td style="text-align:center;" id="nivelSocioafectiva"></td>
+                    </tr>
+                    <tr style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); font-weight: bold;">
+                        <td>PUNTUACIÓN TOTAL</td>
+                        <td style="text-align:center;" id="scoreTotal"></td>
+                        <td style="text-align:center;">-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="interpretacion">
+                <strong>📊 Interpretación de niveles:</strong><br>
+                • <strong>FORTALEZA (36-48):</strong> Nivel alto de competencia<br>
+                • <strong>TÍPICO/ADECUADO (24-35):</strong> Desarrollo esperado<br>
+                • <strong>NECESIDAD DE APOYO (12-23):</strong> Requiere intervención focalizada<br>
+                • <strong>NECESIDAD SIGNIFICATIVA (0-11):</strong> Requiere intervención intensiva
+            </div>
+
+            <h2>IV. Antecedentes Pedagógicos</h2>
+            
+            <h3>Manifiesta en el aspecto cognitivo:</h3>
+            <p id="perfilCognitivo" style="font-size: 12px; text-align: justify;"></p>
+
+            <h3>Manifiesta en el aspecto comportamental:</h3>
+            <p id="perfilComportamental" style="font-size: 12px; text-align: justify;"></p>
+
+            <h3>Manifiesta en el aspecto socioafectivo:</h3>
+            <p id="perfilSocioafectivo" style="font-size: 12px; text-align: justify;"></p>
+
+            <h2>V. Sugerencias y Recomendaciones</h2>
+            <div id="sugerencias" style="font-size: 12px;"></div>
+
+            <div class="firma-section">
+                <p style="font-size: 11px; font-style: italic; color: #666;">
+                    Este informe se basa en la observación sistemática del estudiante mediante la Escala EVIDE (Escala de Valoración Integral del Desarrollo Estudiantil), instrumento fundamentado en escalas internacionalmente validadas: SEARS, DESSA, SDQ y BASC-3.
+                </p>
+                <p style="font-size: 12px; margin-top: 25px;">
+                    <strong>Firma del evaluador:</strong>
+                </p>
+                <div class="firma-line"></div>
+                <p style="font-size: 12px; margin-top: 10px;">
+                    <strong>Fecha de emisión:</strong> <span id="fechaEmision"></span>
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="window.print()">📄 Imprimir / Guardar como PDF</button>
+                <button onclick="location.reload()">🔄 Nueva Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('evideForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            let scoreCognitiva = 0;
+            let scoreComportamental = 0;
+            let scoreSocioafectiva = 0;
+
+            for (let i = 1; i <= 16; i++) {
+                scoreCognitiva += parseInt(data['i' + i] || 0);
+            }
+
+            for (let i = 17; i <= 32; i++) {
+                scoreComportamental += parseInt(data['i' + i] || 0);
+            }
+
+            for (let i = 33; i <= 48; i++) {
+                scoreSocioafectiva += parseInt(data['i' + i] || 0);
+            }
+
+            const scoreTotal = scoreCognitiva + scoreComportamental + scoreSocioafectiva;
+
+            function getNivel(score) {
+                if (score >= 36) return 'FORTALEZA';
+                if (score >= 24) return 'TÍPICO/ADECUADO';
+                if (score >= 12) return 'NECESIDAD DE APOYO';
+                return 'NECESIDAD SIGNIFICATIVA';
+            }
+
+            function getClaseNivel(nivel) {
+                if (nivel === 'FORTALEZA') return 'nivel-fortaleza';
+                if (nivel === 'TÍPICO/ADECUADO') return 'nivel-tipico';
+                if (nivel === 'NECESIDAD DE APOYO') return 'nivel-apoyo';
+                return 'nivel-significativo';
+            }
+
+            function generarPerfilCognitivo(score) {
+                if (score >= 36) {
+                    return "El/La estudiante demuestra gran capacidad de atención, concentración y procesamiento de información en actividades académicas. Mantiene un nivel sobresaliente en la comprensión de contenidos, relaciona conocimientos previos con nuevos aprendizajes y aplica lo aprendido en diversos contextos. Enfrenta los desafíos académicos con perseverancia, utiliza estrategias efectivas para resolver problemas y demuestra habilidades metacognitivas que le permiten autorregular su proceso de aprendizaje.";
+                } else if (score >= 24) {
+                    return "El/La estudiante mantiene habilidades cognitivas dentro de lo esperado para su edad y nivel escolar. Logra mantener la atención en las actividades académicas, aunque en ocasiones puede presentar episodios menores de distracción. Comprende generalmente los contenidos presentados y logra aplicar lo aprendido. Busca ayuda cuando enfrenta dificultades y está desarrollando progresivamente sus habilidades de planificación y monitoreo del aprendizaje.";
+                } else if (score >= 12) {
+                    return "El/La estudiante manifiesta dificultades en el ámbito cognitivo que requieren atención y apoyo pedagógico. Presenta desafíos en mantener la concentración y completar tareas sin distraerse. La comprensión de contenidos nuevos puede requerir apoyo adicional y estrategias diferenciadas. Se recomienda implementar apoyos específicos para fortalecer las habilidades de atención, comprensión y resolución de problemas, así como desarrollar estrategias de autorregulación del aprendizaje.";
+                } else {
+                    return "El/La estudiante presenta necesidades significativas en el ámbito cognitivo que requieren intervención intensiva y evaluación complementaria por parte de profesionales especializados. Las dificultades observadas en atención, comprensión y procesamiento de información impactan considerablemente su desempeño académico. Se sugiere derivación a equipo multidisciplinario para evaluación psicopedagógica completa y diseño de plan de apoyo individual con adaptaciones curriculares significativas.";
+                }
+            }
+
+            function generarPerfilComportamental(score) {
+                if (score >= 36) {
+                    return "Se observa una conducta autorregulada y adaptativa en el contexto escolar. El/La estudiante maneja apropiadamente la frustración, permanece calmado/a ante situaciones desafiantes y controla sus impulsos durante las actividades. Demuestra un excelente cumplimiento de las normas del aula y del colegio, asume la responsabilidad de sus acciones y colabora positivamente en actividades grupales. Responde constructivamente a las indicaciones de las figuras de autoridad y mantiene conductas prosociales con regularidad.";
+                } else if (score >= 24) {
+                    return "La conducta del/de la estudiante es generalmente adecuada, aunque pueden presentarse episodios menores que requieren seguimiento. Mantiene un nivel apropiado de autorregulación emocional y conductual en la mayoría de las situaciones. Sigue las reglas del aula y respeta a sus compañeros/as, aunque ocasionalmente puede necesitar recordatorios. Acepta las correcciones y colabora con adultos cuando se le supervisa. Se recomienda continuar fortaleciendo sus habilidades de autocontrol y manejo emocional.";
+                } else if (score >= 12) {
+                    return "El/La estudiante presenta dificultad en la regulación emocional y conductual que requiere intervención específica. Se observan desafíos en el manejo de la frustración, control de impulsos y adaptación a cambios en la rutina. El cumplimiento de normas es inconsistente y pueden presentarse conductas disruptivas que afectan el ambiente de aprendizaje. Se sugiere implementar estrategias de apoyo conductual positivo, establecer rutinas predecibles y trabajar colaborativamente con la familia para desarrollar habilidades de autorregulación.";
+                } else {
+                    return "Se evidencia desregulación conductual y emocional significativa que requiere atención personalizada urgente. Las dificultades observadas en el control de impulsos, cumplimiento de normas y respuesta a la autoridad impactan considerablemente el proceso educativo del/de la estudiante y la dinámica del aula. Se recomienda evaluación por parte del equipo psicosocial, implementación de Plan de Apoyo Emocional y Conductual (PAEC) y posible derivación a profesionales de salud mental para abordaje integral.";
+                }
+            }
+
+            function generarPerfilSocioafectivo(score) {
+                if (score >= 36) {
+                    return "El/La estudiante presenta excelente competencia social y habilidades relacionales. Inicia y mantiene conversaciones con sus pares de manera efectiva, se integra fácilmente en grupos de trabajo y contribuye positivamente al trabajo en equipo. Demuestra alta empatía, reconoce las emociones de los demás y ofrece ayuda cuando es necesario. Mantiene amistades positivas, resuelve conflictos de manera pacífica y es bien aceptado/a por sus compañeros/as. Muestra confianza en sus capacidades y expresa emociones de manera apropiada.";
+                } else if (score >= 24) {
+                    return "La competencia socioafectiva del/de la estudiante se encuentra en un nivel adecuado para su edad. Participa en actividades sociales y mantiene relaciones apropiadas con sus pares. Muestra sensibilidad hacia las necesidades de otros, aunque es posible fortalecer sus habilidades de empatía y resolución de conflictos. Generalmente expresa sus emociones de forma apropiada y mantiene una actitud positiva hacia sí mismo/a. Se recomienda continuar fomentando el desarrollo de habilidades sociales y de expresión emocional.";
+                } else if (score >= 12) {
+                    return "El/La estudiante manifiesta dificultades en el ámbito socioafectivo que requieren apoyo especializado. Presenta desafíos para iniciar o mantener interacciones positivas con sus pares, puede experimentar dificultades para integrarse en grupos de trabajo y expresar sus emociones de manera apropiada. Se observan limitaciones en habilidades de empatía y resolución de conflictos. Se sugiere implementar programas de desarrollo de habilidades sociales, trabajo colaborativo con familia y apoyo emocional continuo.";
+                } else {
+                    return "Se identifica necesidad significativa de intervención en el área socioemocional. El/La estudiante presenta importantes dificultades para establecer y mantener relaciones interpersonales positivas, lo que puede generar aislamiento social. Las limitaciones observadas en competencia social, expresión emocional y desarrollo del autoconcepto requieren atención profesional especializada. Se recomienda derivación a psicólogo/a educacional o clínico/a, implementación de plan de apoyo socioemocional individual y seguimiento cercano del equipo de convivencia escolar.";
+                }
+            }
+
+            document.getElementById('repNombre').textContent = data.nombreEstudiante;
+            document.getElementById('repNacimiento').textContent = data.fechaNacimiento;
+            document.getElementById('repEdad').textContent = data.edad;
+            document.getElementById('repEstablecimiento').textContent = data.establecimiento;
+            document.getElementById('repCurso').textContent = data.curso;
+            document.getElementById('repEvaluador').textContent = data.evaluador;
+
+            document.getElementById('repAntecedentes').textContent = 
+                `${data.nombreEstudiante} es un/a estudiante que asiste regularmente a ${data.establecimiento}, cursando actualmente ${data.curso}. ` +
+                `La presente evaluación se realizó mediante la aplicación de la Escala EVIDE durante las últimas semanas de observación sistemática en el contexto escolar.`;
+
+            const nivelCog = getNivel(scoreCognitiva);
+            const nivelComp = getNivel(scoreComportamental);
+            const nivelSocio = getNivel(scoreSocioafectiva);
+
+            document.getElementById('scoreCognitiva').textContent = scoreCognitiva + '/48';
+            document.getElementById('nivelCognitiva').textContent = nivelCog;
+            document.getElementById('rowCognitiva').className = getClaseNivel(nivelCog);
+
+            document.getElementById('scoreComportamental').textContent = scoreComportamental + '/48';
+            document.getElementById('nivelComportamental').textContent = nivelComp;
+            document.getElementById('rowComportamental').className = getClaseNivel(nivelComp);
+
+            document.getElementById('scoreSocioafectiva').textContent = scoreSocioafectiva + '/48';
+            document.getElementById('nivelSocioafectiva').textContent = nivelSocio;
+            document.getElementById('rowSocioafectiva').className = getClaseNivel(nivelSocio);
+
+            document.getElementById('scoreTotal').textContent = scoreTotal + '/144';
+
+            document.getElementById('perfilCognitivo').textContent = generarPerfilCognitivo(scoreCognitiva);
+            document.getElementById('perfilComportamental').textContent = generarPerfilComportamental(scoreComportamental);
+            document.getElementById('perfilSocioafectivo').textContent = generarPerfilSocioafectivo(scoreSocioafectiva);
+
+            let sugerencias = '<ul style="line-height:1.8;">';
+            
+            if (scoreCognitiva < 24) {
+                sugerencias += '<li><strong>Dimensión Cognitiva:</strong> Implementar apoyos pedagógicos diferenciados, reforzamiento en áreas específicas, estrategias de atención y concentración. Considerar evaluación psicopedagógica si las dificultades persisten.</li>';
+            }
+            
+            if (scoreComportamental < 24) {
+                sugerencias += '<li><strong>Dimensión Comportamental:</strong> Establecer rutinas claras y predecibles, implementar estrategias de apoyo conductual positivo, reforzar conductas apropiadas. Trabajar colaborativamente con la familia en el desarrollo de habilidades de autorregulación. Considerar elaboración de Plan de Apoyo Emocional y Conductual (PAEC).</li>';
+            }
+            
+            if (scoreSocioafectiva < 24) {
+                sugerencias += '<li><strong>Dimensión Socioafectiva:</strong> Fomentar participación en actividades grupales estructuradas, desarrollar habilidades sociales mediante modelamiento y práctica guiada, fortalecer autoestima y autoconcepto. Considerar apoyo de psicólogo/a educacional.</li>';
+            }
+            
+            if (scoreCognitiva >= 24 && scoreComportamental >= 24 && scoreSocioafectiva >= 24) {
+                sugerencias += '<li>El/La estudiante presenta un desarrollo integral adecuado. Se recomienda mantener monitoreo periódico, continuar fortaleciendo las áreas de fortaleza identificadas y ofrecer desafíos apropiados que promuevan su desarrollo continuo.</li>';
+            }
+            
+            sugerencias += '<li>Realizar seguimiento mediante nueva aplicación de la Escala EVIDE en 2-3 meses para evaluar progreso.</li>';
+            sugerencias += '<li>Mantener comunicación constante con la familia para trabajo colaborativo.</li>';
+            sugerencias += '<li>Compartir resultados con el equipo docente y profesionales de apoyo cuando corresponda.</li>';
+            sugerencias += '</ul>';
+            
+            document.getElementById('sugerencias').innerHTML = sugerencias;
+
+            const hoy = new Date();
+            const fechaFormateada = hoy.toLocaleDateString('es-ES', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('fechaEmision').textContent = fechaFormateada;
+
+            document.getElementById('evideForm').style.display = 'none';
+            document.getElementById('reporteSection').style.display = 'block';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
